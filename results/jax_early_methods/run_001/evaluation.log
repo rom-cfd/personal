@@ -1,0 +1,25 @@
+Evaluated restored_start
+Evaluated control_selected
+Evaluated control_final
+Evaluated adaptive_selected
+Evaluated adaptive_final
+Evaluated log_loss_selected
+Evaluated log_loss_final
+Traceback (most recent call last):
+  File "/workspace/personal/results/jax_early_methods/run_001/evaluate.py", line 228, in <module>
+    main()
+  File "/workspace/personal/results/jax_early_methods/run_001/evaluate.py", line 200, in main
+    cases,profiles,results,scores=evaluate(models)
+                                  ^^^^^^^^^^^^^^^^
+  File "/workspace/personal/results/jax_early_methods/run_001/evaluate.py", line 72, in evaluate
+    teacher=base.decode(np.asarray(condition[identity](params)),LO,SPAN).reshape(n,25,5)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/personal/results/jax_early_methods/run_001/evaluate.py", line 66, in <lambda>
+    condition[identity]=jax.jit(lambda params,operator=forward:operator(params,x,t))
+                                                               ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/personal/results/jax_early_methods/run_001/common.py", line 63, in forward
+    mass=floor+(1.-gate)*(x[:,1:]-floor)+gate*(z[:,1:]-floor)
+                          ~^^^^^^
+IndexError: too many indices for array: array is 1-dimensional, but 2 were indexed
+--------------------
+For simplicity, JAX has removed its internal frames from the traceback of the following exception. Set JAX_TRACEBACK_FILTERING=off to include these.
